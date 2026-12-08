@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import { CheckCircle2, XCircle, Eye, EyeOff } from 'lucide-react';
 import { api } from '../api';
+import { FinoraLogo } from '../components/FinoraLogo';
 
 export const ResetPassword = () => {
   const [searchParams] = useSearchParams();
@@ -72,7 +73,10 @@ export const ResetPassword = () => {
   if (tokenStatus === 'checking') {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-        <div className="max-w-md w-full text-center p-8 bg-white rounded-xl shadow-lg border border-gray-100">
+        <div className="max-w-md w-full text-center p-8 bg-white rounded-xl shadow-lg border border-gray-100 space-y-4">
+          <div className="flex justify-center">
+            <FinoraLogo variant="lockup" theme="light" size="md" />
+          </div>
           <p className="text-gray-600 text-sm">Verifying your password reset link...</p>
         </div>
       </div>
@@ -83,6 +87,9 @@ export const ResetPassword = () => {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
         <div className="max-w-md w-full text-center p-8 bg-white rounded-xl shadow-lg border border-red-200 space-y-4">
+          <div className="flex justify-center">
+            <FinoraLogo variant="lockup" theme="light" size="md" />
+          </div>
           <XCircle className="w-12 h-12 text-red-500 mx-auto" />
           <h2 className="text-xl font-bold text-red-600">Invalid or Expired Link</h2>
           <p className="text-gray-600 text-sm">{tokenError}</p>
@@ -101,6 +108,9 @@ export const ResetPassword = () => {
     <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8 bg-white p-8 rounded-xl shadow-lg border border-gray-100">
         <div className="pt-4">
+          <div className="flex justify-center mb-3">
+            <FinoraLogo variant="lockup" theme="light" size="md" />
+          </div>
           <h2 className="mt-2 text-center text-3xl font-extrabold text-gray-900">Set New Password</h2>
         </div>
 

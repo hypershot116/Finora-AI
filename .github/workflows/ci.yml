@@ -1,4 +1,4 @@
-name: FinSight Backend CI
+name: Finora AI Backend CI
 
 on:
   push:

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { AlertTriangle, CheckCircle2, XCircle, Eye, EyeOff } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
+import { FinoraLogo } from '../components/FinoraLogo';
 
 export const RegisterPage: React.FC = () => {
   const navigate = useNavigate();
@@ -121,6 +122,9 @@ export const RegisterPage: React.FC = () => {
 
         {!showOtp ? (
           <div className="pt-4">
+            <div className="flex justify-center mb-3">
+              <FinoraLogo variant="lockup" theme="light" size="md" />
+            </div>
             <div>
               <h2 className="mt-2 text-center text-3xl font-extrabold text-gray-900">
                 Create your account
@@ -215,6 +219,9 @@ export const RegisterPage: React.FC = () => {
           </div>
         ) : otpSuccess ? (
           <div className="text-center pt-6 space-y-4">
+            <div className="flex justify-center">
+              <FinoraLogo variant="lockup" theme="light" size="md" />
+            </div>
             <CheckCircle2 className="w-12 h-12 text-green-500 mx-auto" />
             <h2 className="text-2xl font-bold text-gray-900">Registration Successful!</h2>
             <div className="bg-green-50 text-green-800 p-4 rounded-md text-sm border border-green-200">
@@ -226,6 +233,9 @@ export const RegisterPage: React.FC = () => {
           </div>
         ) : (
           <div className="text-center pt-4">
+            <div className="flex justify-center mb-3">
+              <FinoraLogo variant="lockup" theme="light" size="md" />
+            </div>
             <h2 className="text-2xl font-bold text-gray-900 mb-3">Verify Your Email</h2>
             <p className="text-gray-600 mb-4">
               We sent a 6-digit code to <span className="font-semibold">{formData.email}</span>.

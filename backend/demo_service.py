@@ -2,7 +2,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy import text
 import auth, models, secrets, random, datetime
 
-DEMO_EMAIL = "demo@finsight.app"
+DEMO_EMAIL = "demo@finora.ai"
 
 def ensure_demo_user_and_seed(db: Session) -> models.User:
     user = db.query(models.User).filter(models.User.email == DEMO_EMAIL).first()

@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { Eye, EyeOff, Sparkles, Loader2, WifiOff } from 'lucide-react';
 import { api } from '../api';
 import { TactilePress3DCard } from '../components/MotionPrimitives';
+import { FinoraLogo } from '../components/FinoraLogo';
 
 export default function Auth() {
   const [email, setEmail] = useState('');
@@ -99,6 +100,9 @@ export default function Auth() {
       <TactilePress3DCard className="max-w-md w-full">
         <div className="w-full space-y-6 bg-white p-8 rounded-xl shadow-lg border border-gray-100">
           <div className="text-center">
+            <div className="flex justify-center mb-4">
+              <FinoraLogo variant="lockup" theme="light" size="lg" />
+            </div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-600 mb-3">
               {isOffline ? (
                 <>
@@ -114,7 +118,7 @@ export default function Auth() {
                 </>
               )}
             </div>
-            <h2 className="text-3xl font-extrabold text-gray-900">Sign in to FinSight</h2>
+            <h2 className="text-3xl font-extrabold text-gray-900">Sign in to Finora AI</h2>
           </div>
 
           <form className="space-y-5" onSubmit={handleSubmit}>

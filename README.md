@@ -1,6 +1,6 @@
-# FinSight 2.0 — Agentic Hybrid RAG & Personal Wealth Platform
+# Finora AI — Agentic Hybrid RAG & Personal Wealth Platform
 
-FinSight 2.0 is a full-stack personal finance, wealth management, and AI document intelligence platform built with **React 19, TypeScript, Tailwind CSS, Framer Motion, FastAPI, and PostgreSQL (`pgvector`)**.
+Finora AI is a full-stack personal finance, wealth management, and AI document intelligence platform built with **React 19, TypeScript, Tailwind CSS, Framer Motion, FastAPI, and PostgreSQL (`pgvector`)**.
 
 - **Live Web App:** https://fin-sight-2-0-two.vercel.app
 - **Backend API:** https://finsight-2-0-api.onrender.com
@@ -10,7 +10,7 @@ FinSight 2.0 is a full-stack personal finance, wealth management, and AI documen
 
 ## Flagship Feature: Agentic Hybrid AI Analyst (Text-to-SQL + `pgvector` RAG)
 
-Unlike single-mode chatbots that hallucinate financial math or ignore uploaded PDFs, FinSight 2.0 runs a **three-stage agentic retrieval pipeline** across both structured PostgreSQL ledger tables and unstructured financial documents:
+Unlike single-mode chatbots that hallucinate financial math or ignore uploaded PDFs, Finora AI runs a **three-stage agentic retrieval pipeline** across both structured PostgreSQL ledger tables and unstructured financial documents:
 
 ```text
 User Question ─▶ LLM Intent Router ─┬─▶ SQL_ONLY    ──▶ Guarded PostgreSQL Text-to-SQL (Tenant-Isolated)
@@ -56,7 +56,7 @@ User Question ─▶ LLM Intent Router ─┬─▶ SQL_ONLY    ──▶ Guarde
 
 ## Security & Privacy Architecture
 
-FinSight 2.0 implements defense-in-depth protections across the API perimeter, authentication layer, database queries, and Hybrid RAG pipeline:
+Finora AI implements defense-in-depth protections across the API perimeter, authentication layer, database queries, and Hybrid RAG pipeline:
 
 - **Inspect-Only Swagger UI Lock:** `/docs` defaults to read-only inspection (`supportedSubmitMethods: []`) so visitors can review API schemas without executing calls. Interactive execution unlocks only via a constant-time `SWAGGER_ACCESS_KEY` (`?unlock_key=...` or `X-Swagger-Key`) or an authenticated Admin JWT.
 - **Authentication & Account Protection:** Bcrypt password hashing (12 rounds), strong password policy enforcement, 30-minute expiring HS256 JWT access tokens, single-use password-fingerprinted reset tokens, OTP verification with automatic 24-hour ghost-account cleanup, and role-based Admin / Master Admin access controls.
@@ -96,6 +96,6 @@ uvicorn main:app --reload --host 127.0.0.1 --port 8000
 ```bash
 cd frontend
 npm install
-echo "VITE_API_URL=[http://127.0.0.1:8000](http://127.0.0.1:8000)" > .env.local
+echo "VITE_API_URL=http://127.0.0.1:8000" > .env.local
 npm run dev -- --port 5173
 ```

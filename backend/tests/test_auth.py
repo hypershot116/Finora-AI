@@ -18,6 +18,6 @@ def test_login_invalid_credentials():
     # Verifies the API rejects bad passwords properly instead of crashing
     response = client.post(
         "/login",
-        data={"username": "hacker@finsight.app", "password": "wrongpassword"}
+        data={"username": "hacker@finora.ai", "password": "wrongpassword"}
     )
     assert response.status_code in [400, 401]

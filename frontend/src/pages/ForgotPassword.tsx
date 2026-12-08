@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AlertTriangle, CheckCircle2 } from 'lucide-react';
 import { api } from '../api';
+import { FinoraLogo } from '../components/FinoraLogo';
 
 export const ForgotPassword = () => {
   const [email, setEmail] = useState('');
@@ -36,6 +37,9 @@ export const ForgotPassword = () => {
         </div>
 
         <div className="pt-4">
+          <div className="flex justify-center mb-3">
+            <FinoraLogo variant="lockup" theme="light" size="md" />
+          </div>
           <h2 className="mt-2 text-center text-3xl font-extrabold text-gray-900">Reset Password</h2>
           <p className="mt-2 text-center text-sm text-gray-600">
             Enter your email to receive a secure reset link.

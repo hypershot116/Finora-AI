@@ -49,7 +49,7 @@ def _send_brevo_email(to_email: str, subject: str, html_content: str) -> bool:
             "content-type": "application/json",
         },
         json={
-            "sender": {"name": "FinSight", "email": sender_email},
+            "sender": {"name": "Finora AI", "email": sender_email},
             "to": [{"email": to_email}],
             "subject": subject,
             "htmlContent": html_content,
@@ -65,7 +65,7 @@ def _send_brevo_email(to_email: str, subject: str, html_content: str) -> bool:
 def send_otp_email(to_email: str, otp: str) -> bool:
     html_content = f"""
     <div style="font-family: Arial, sans-serif; max-width: 520px; margin: 0 auto;">
-      <h2>Verify your FinSight account</h2>
+      <h2>Verify your Finora AI account</h2>
       <p>Use the 6-digit code below to activate your account:</p>
       <p style="font-size: 28px; font-weight: bold; letter-spacing: 4px;">{otp}</p>
       <p style="color: #666; font-size: 13px;">This code expires in 24 hours. If you did not sign up, you can ignore this email.</p>
@@ -73,7 +73,7 @@ def send_otp_email(to_email: str, otp: str) -> bool:
     """
     return _send_brevo_email(
         to_email=to_email,
-        subject="Your FinSight Verification Code",
+        subject="Your Finora AI Verification Code",
         html_content=html_content,
     )
 
@@ -84,7 +84,7 @@ def send_password_reset_email(to_email: str, token: str) -> bool:
 
     html_content = f"""
     <div style="font-family: Arial, sans-serif; max-width: 520px; margin: 0 auto;">
-      <h2>Reset your FinSight password</h2>
+      <h2>Reset your Finora AI password</h2>
       <p>We received a request to reset your password. Click the button below to choose a new one:</p>
       <p style="margin: 24px 0;">
         <a href="{reset_link}" style="background-color: #2563eb; color: #ffffff; padding: 12px 20px; text-decoration: none; border-radius: 6px; font-weight: bold;">
@@ -98,6 +98,6 @@ def send_password_reset_email(to_email: str, token: str) -> bool:
     """
     return _send_brevo_email(
         to_email=to_email,
-        subject="FinSight - Password Reset Request",
+        subject="Finora AI - Password Reset Request",
         html_content=html_content,
     )

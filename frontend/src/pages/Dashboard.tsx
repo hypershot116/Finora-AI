@@ -47,6 +47,7 @@ import { Link } from 'react-router-dom';
 import { WealthDashboard } from '../components/WealthDashboard';
 import { HybridRagChat } from '../components/HybridRagChat';
 import { ProfileTaxSettings } from '../components/ProfileTaxSettings';
+import { FinoraLogo } from '../components/FinoraLogo';
 import {
   SNAPPY_EASE,
   TabPanelTransition,
@@ -116,9 +117,9 @@ export default function Dashboard() {
   const [aiProviderUsed, setAiProviderUsed] = useState<string>('');
   const [loadingAi, setLoadingAi] = useState<boolean>(false);
   const [showKeySettings, setShowKeySettings] = useState<boolean>(false);
-  const [savedAiKey, setSavedAiKey] = useState<string>(() => localStorage.getItem('finsight_ai_key') || '');
+  const [savedAiKey, setSavedAiKey] = useState<string>(() => localStorage.getItem('finora_ai_key') || '');
   const [savedAiProvider, setSavedAiProvider] = useState<'groq' | 'gemini'>(
-    () => (localStorage.getItem('finsight_ai_provider') as 'groq' | 'gemini') || 'groq'
+    () => (localStorage.getItem('finora_ai_provider') as 'groq' | 'gemini') || 'groq'
   );
   const [keyInput, setKeyInput] = useState<string>(savedAiKey);
   const [providerInput, setProviderInput] = useState<'groq' | 'gemini'>(savedAiProvider);
@@ -284,7 +285,7 @@ export default function Dashboard() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `finsight_${cashFlowRange.toLowerCase()}_export.csv`;
+    a.download = `finora_ai_${cashFlowRange.toLowerCase()}_export.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -502,12 +503,7 @@ export default function Dashboard() {
 
       {/* Mobile Top Bar */}
       <div className="lg:hidden flex items-center justify-between px-4 py-3.5 oceanic-sidebar border-b border-white/15 sticky top-0 z-30">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-teal-300 to-cyan-400 flex items-center justify-center text-slate-950 font-black text-sm shadow">
-            F2
-          </div>
-          <span className="font-bold text-white tracking-tight">FinSight 2.0</span>
-        </div>
+        <FinoraLogo variant="lockup" theme="dark" size="sm" />
         <button
           type="button"
           onClick={() => setMobileNavOpen(!mobileNavOpen)}
@@ -529,22 +525,12 @@ export default function Dashboard() {
         <div>
           {/* Workspace Brand */}
           <div className="flex items-center justify-between px-2 py-2 mb-6">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-300 to-cyan-400 flex items-center justify-center text-slate-950 font-black shadow-lg">
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 2L2 22h20L12 2zm0 4.5l6.5 13h-13L12 6.5z" />
-                </svg>
-              </div>
-              <div>
-                <div className="flex items-center gap-1.5">
-                  <span className="font-bold text-sm text-white tracking-tight">FinSight 2.0</span>
-                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-teal-300/20 text-teal-100">
-                    V2
-                  </span>
-                </div>
-                <p className="text-[11px] text-cyan-100/65">Wealth &amp; Hybrid RAG</p>
-              </div>
-            </div>
+            <FinoraLogo
+              variant="lockup"
+              theme="dark"
+              size="md"
+              subtitle="Wealth & Hybrid RAG"
+            />
             {mobileNavOpen && (
               <button
                 type="button"
@@ -645,7 +631,7 @@ export default function Dashboard() {
               </div>
               <div className="min-w-0">
                 <p className="text-xs font-bold text-white truncate">
-                  {userProfile?.name || 'FinSight User'}
+                  {userProfile?.name || 'Finora AI User'}
                 </p>
                 <p className="text-[10px] text-cyan-100/75 truncate">
                   {userProfile?.is_master_admin
@@ -1132,8 +1118,8 @@ export default function Dashboard() {
                             onSubmit={(e) => {
                               e.preventDefault();
                               const t = keyInput.trim();
-                              localStorage.setItem('finsight_ai_key', t);
-                              localStorage.setItem('finsight_ai_provider', providerInput);
+                              localStorage.setItem('finora_ai_key', t);
+                              localStorage.setItem('finora_ai_provider', providerInput);
                               setSavedAiKey(t);
                               setSavedAiProvider(providerInput);
                               setShowKeySettings(false);

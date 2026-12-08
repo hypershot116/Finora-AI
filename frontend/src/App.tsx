@@ -3,6 +3,7 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { AppMotionRoot } from './components/MotionPrimitives';
 import { NetworkStatusOverlay } from './components/NetworkStatusOverlay';
+import { FinoraLogoMark } from './components/FinoraLogo';
 const Auth = lazy(() => import('./pages/Auth'));
 import { RegisterPage } from './pages/RegisterPage';
 const Dashboard = lazy(() => import('./pages/Dashboard'));
@@ -26,9 +27,9 @@ function AppRoutes() {
       <NetworkStatusOverlay />
       <Suspense
         fallback={
-          <div className="min-h-screen flex items-center justify-center text-slate-400 font-medium tracking-wide">
-            <span className="inline-block w-2.5 h-2.5 rounded-full bg-blue-500 animate-ping mr-3" />
-            Loading FinSight 2.0...
+          <div className="min-h-screen flex flex-col items-center justify-center gap-3 text-slate-200 font-medium tracking-wide">
+            <FinoraLogoMark className="w-12 h-12 animate-pulse drop-shadow-lg" />
+            <span>Loading Finora AI...</span>
           </div>
         }
       >

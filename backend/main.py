@@ -9,7 +9,7 @@ from datetime import datetime, timedelta
 from typing import List, Optional
 
 import requests
-from fastapi import Request, Depends, FastAPI, Header, HTTPException, Query, status
+from fastapi import Request, Depends, FastAPI, Header, HTTPException, Query, Response, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.openapi.docs import get_swagger_ui_html, get_redoc_html
 from fastapi.security import OAuth2PasswordRequestForm
@@ -33,7 +33,29 @@ from routers import wealth, profile_tax, rag_analyst
 models.Base.metadata.create_all(bind=engine)
 finance_routes.ensure_finance_schema(engine)
 
-app = FastAPI(title="FinSight API", docs_url=None, redoc_url=None)
+app = FastAPI(title="Finora AI API", docs_url=None, redoc_url=None)
+
+FINORA_FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="finoraBg" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b2c38" />
+      <stop offset="52%" stop-color="#0f5c6e" />
+      <stop offset="100%" stop-color="#14b8a6" />
+    </linearGradient>
+    <linearGradient id="finoraMark" x1="16" y1="14" x2="46" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#a5f3fc" />
+    </linearGradient>
+    <linearGradient id="finoraSpark" x1="34" y1="34" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#99f6e4" />
+      <stop offset="55%" stop-color="#5eead4" />
+      <stop offset="100%" stop-color="#22d3ee" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#finoraBg)" />
+  <path d="M17 19.5C17 16.7386 19.2386 14.5 22 14.5H43.5C45.3679 14.5 46.5882 16.4596 45.764 18.1363L44.2877 21.1394C43.7815 22.1691 42.7336 22.8214 41.5863 22.8214H25.2V29.3H36.2C38.1882 29.3 39.8 30.9118 39.8 32.9C39.8 34.8882 38.1882 36.5 36.2 36.5H25.2V45.9C25.2 48.1644 23.3644 50 21.1 50C18.8356 50 17 48.1644 17 45.9V19.5Z" fill="url(#finoraMark)" />
+  <path d="M42.5 33.5C42.9 38.1 44.9 40.1 49.5 40.5C44.9 40.9 42.9 42.9 42.5 47.5C42.1 42.9 40.1 40.9 35.5 40.5C40.1 40.1 42.1 38.1 42.5 33.5Z" fill="url(#finoraSpark)" />
+</svg>"""
 limiter = Limiter(key_func=get_remote_address)
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
@@ -60,7 +82,12 @@ def _can_execute_swagger(request: Request, unlock_key: Optional[str], db: Sessio
 
 @app.get("/", tags=["Health"])
 def read_root():
-    return {"service": "FinSight 2.0 API", "status": "online", "swagger_ui": "/docs", "redoc": "/redoc"}
+    return {"service": "Finora AI API", "status": "online", "swagger_ui": "/docs", "redoc": "/redoc"}
+
+
+@app.get("/favicon.svg", include_in_schema=False)
+def favicon_svg():
+    return Response(content=FINORA_FAVICON_SVG, media_type="image/svg+xml")
 
 
 @app.get("/docs", include_in_schema=False)
@@ -75,6 +102,7 @@ def custom_swagger_ui(
     return get_swagger_ui_html(
         openapi_url=app.openapi_url,
         title=f"{app.title} — {mode_label}",
+        swagger_favicon_url="/favicon.svg",
         swagger_ui_parameters={
             "supportedSubmitMethods": submit_methods,
             "persistAuthorization": unlocked,
@@ -86,7 +114,11 @@ def custom_swagger_ui(
 
 @app.get("/redoc", include_in_schema=False)
 def custom_redoc_ui():
-    return get_redoc_html(openapi_url=app.openapi_url, title=f"{app.title} — API Reference")
+    return get_redoc_html(
+        openapi_url=app.openapi_url,
+        title=f"{app.title} — API Reference",
+        redoc_favicon_url="/favicon.svg",
+    )
 
 
 app.include_router(finance_routes.router)

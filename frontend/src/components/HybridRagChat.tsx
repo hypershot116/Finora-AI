@@ -3,8 +3,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { api } from '../api';
-import { FileText, Upload, Sparkles, Send, Database, Trash2, ArrowDown } from 'lucide-react';
+import { FileText, Upload, Send, Database, Trash2, ArrowDown } from 'lucide-react';
 import { SNAPPY_EASE, FeedbackBanner } from './MotionPrimitives';
+import { FinoraLogoMark } from './FinoraLogo';
 
 interface DocMeta {
   filename: string;
@@ -43,12 +44,12 @@ const getRagStorageKey = (): string => {
     const payloadPart = token.split('.')[1];
     if (payloadPart) {
       const decoded = JSON.parse(atob(payloadPart.replace(/-/g, '+').replace(/_/g, '/')));
-      if (decoded?.sub) return `finsight_rag_chat_${decoded.sub}`;
+      if (decoded?.sub) return `finora_rag_chat_${decoded.sub}`;
     }
   } catch {
     // Fallback to session-scoped key
   }
-  return 'finsight_rag_chat_active';
+  return 'finora_rag_chat_active';
 };
 
 const readStoredMessages = (key: string): ChatMessage[] => {
@@ -72,10 +73,10 @@ export const HybridRagChat: React.FC = () => {
   const storageKey = getRagStorageKey();
   const [docs, setDocs] = useState<DocMeta[]>([]);
   const [provider, setProvider] = useState<string>(
-    () => localStorage.getItem('finsight_ai_provider') || 'groq'
+    () => localStorage.getItem('finora_ai_provider') || 'groq'
   );
   const [customApiKey, setCustomApiKey] = useState<string>(
-    () => localStorage.getItem('finsight_ai_key') || ''
+    () => localStorage.getItem('finora_ai_key') || ''
   );
   const [question, setQuestion] = useState('');
   const [messages, setMessages] = useState<ChatMessage[]>(() => readStoredMessages(getRagStorageKey()));
@@ -270,7 +271,7 @@ export const HybridRagChat: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/10">
             <div>
               <h3 className="text-lg font-bold text-white flex items-center">
-                <Sparkles className="w-5 h-5 mr-2 text-sky-400" /> Agentic Text-to-SQL + Vector RAG
+                <FinoraLogoMark className="w-5 h-5 mr-2 shrink-0" /> Finora AI Analyst (Text-to-SQL + Vector RAG)
               </h3>
               <p className="text-xs text-slate-400">
                 Routes math queries to PostgreSQL and document clauses to pgvector
@@ -290,7 +291,7 @@ export const HybridRagChat: React.FC = () => {
                 value={provider}
                 onChange={(e) => {
                   setProvider(e.target.value);
-                  localStorage.setItem('finsight_ai_provider', e.target.value);
+                  localStorage.setItem('finora_ai_provider', e.target.value);
                 }}
                 className="px-2.5 py-1.5 rounded-xl text-xs outline-none"
               >
@@ -305,7 +306,7 @@ export const HybridRagChat: React.FC = () => {
                 value={customApiKey}
                 onChange={(e) => {
                   setCustomApiKey(e.target.value);
-                  localStorage.setItem('finsight_ai_key', e.target.value);
+                  localStorage.setItem('finora_ai_key', e.target.value);
                 }}
                 className="w-36 px-2.5 py-1.5 rounded-xl text-xs outline-none"
               />

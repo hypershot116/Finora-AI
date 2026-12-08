@@ -559,7 +559,7 @@ def run_hybrid_rag_query(
     # 3. Grounded User-Friendly Answer Synthesis
     today_human = datetime.utcnow().strftime("%b %d, %Y")
     synth_sys = (
-        "You are FinSight 2.0, a clear, helpful personal finance analyst. "
+        "You are Finora AI, a clear, helpful personal finance analyst. "
         f"Today's date is {today_human}. The user's active currency is {user_currency}. "
         f"ALWAYS format all monetary figures in {user_currency} (e.g., '{user_currency} 5,525.44'), NEVER '$' unless the currency is USD.\n\n"
         "Response Style & Formatting Rules:\n"

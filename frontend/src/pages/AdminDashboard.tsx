@@ -3,7 +3,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { api } from '../api';
 import {
-  ShieldAlert,
   ShieldCheck,
   Crown,
   CheckCircle,
@@ -14,6 +13,7 @@ import {
   Search,
 } from 'lucide-react';
 import { StatsCard, NavPillIndicator, SNAPPY_EASE } from '../components/MotionPrimitives';
+import { FinoraLogoMark } from '../components/FinoraLogo';
 
 interface UserData {
   id: number;
@@ -146,11 +146,11 @@ export const AdminDashboard: React.FC = () => {
               to="/"
               className="text-xs font-bold text-teal-700 hover:text-teal-900 transition-colors inline-flex items-center mb-2"
             >
-              <ArrowLeft className="w-3.5 h-3.5 mr-1.5" /> Back to FinSight Workspace
+              <ArrowLeft className="w-3.5 h-3.5 mr-1.5" /> Back to Finora AI Workspace
             </Link>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 flex items-center gap-3">
-              <ShieldAlert className="w-7 h-7 text-teal-700" />
-              <span>Moderation &amp; RBAC</span>
+              <FinoraLogoMark className="w-8 h-8" />
+              <span>Finora AI Moderation &amp; RBAC</span>
             </h1>
           </div>
 

@@ -97,10 +97,10 @@ api.interceptors.response.use(
 
     if (error.response?.status === 401 && !isLoginRequest) {
       localStorage.removeItem('token');
-      localStorage.removeItem('finsight_ai_key');
-      localStorage.removeItem('finsight_ai_provider');
+      localStorage.removeItem('finora_ai_key');
+      localStorage.removeItem('finora_ai_provider');
       Object.keys(sessionStorage)
-        .filter((k) => k.startsWith('finsight_'))
+        .filter((k) => k.startsWith('finora_') || k.startsWith('finsight_'))
         .forEach((k) => sessionStorage.removeItem(k));
       if (window.location.pathname !== '/login') {
         window.location.href = '/login';
